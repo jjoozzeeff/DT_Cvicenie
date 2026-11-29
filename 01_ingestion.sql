@@ -1,5 +1,4 @@
--- Active: 1795004030219@@127.0.0.1@5432@movielens_elt
--- CREATE DATABASE MOVIELENS_ELT;
+
 \set ON_ERROR_STOP ON
 \encoding UTF8
 
@@ -78,6 +77,6 @@ bronze.genres_movies;
 \COPY bronze.genres_movies (id, movie_id, genre_id) FROM 'data/genres_movies.csv' WITH (FORMAT CSV, HEADER TRUE)
 \COPY bronze.users (id, age, gender, occupation_id, zip_code) FROM 'data/users.csv' WITH (FORMAT CSV, HEADER TRUE)
 \COPY bronze.movies (id, title, release_year) FROM 'data/movies.csv' WITH (FORMAT CSV, HEADER TRUE)
-\COPY bronze.ratings (id, usr_id, movie_id, rating, rated_at) FROM 'data/ratings.csv' WITH (FORMAT CSV, HEADER TRUE)
+\COPY bronze.ratings (id, user_id, movie_id, rating, rated_at) FROM 'data/ratings.csv' WITH (FORMAT CSV, HEADER TRUE)
 
 COMMIT;
